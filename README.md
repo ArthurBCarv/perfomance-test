@@ -38,4 +38,6 @@ k6 run -e BASE_URL=https://dummyjson.com tests/products-load.js
 
 ## Pipeline
 
+> A Fake Store API bloqueia os IPs dos runners do GitHub Actions (100% de falha em ~12 ms, bloqueio Cloudflare), embora responda normalmente fora deles. Por isso o pipeline usa por padrão a [DummyJSON](https://dummyjson.com/docs/products) (`GET /products/{id}`, mesmo contrato). A URL pode ser trocada no disparo manual (`workflow_dispatch` → `base_url`).
+
 O workflow `.github/workflows/k6-performance.yml` roda em `push`/`pull_request` na `main` e manualmente (`workflow_dispatch`). Ele instala o k6, executa o teste e publica o `summary.json` como artefato.

@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Base URL da API'
+        required: false
+        default: 'https://dummyjson.com'
 
 jobs:
   k6-load-test:
@@ -19,6 +24,8 @@ jobs:
 
       - name: Run k6 load test
         uses: grafana/run-k6-action@v1
+        env:
+          BASE_URL: ${{ github.event.inputs.base_url || 'https://dummyjson.com' }}
         with:
           path: tests/products-load.js
 
