@@ -1,0 +1,11 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://fakestoreapi.com/products/1 https://dummyjson.com/products/1 https://api.escuelajs.co/api/v1/products/1 https://jsonplaceholder.typicode.com/posts/1; do
+            echo "== $u"
+            seq 300 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" "$u" | sort | uniq -c
+          done
