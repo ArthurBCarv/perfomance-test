@@ -33,11 +33,11 @@ k6 run tests/products-load.js
 Outra API pode ser usada via variável de ambiente:
 
 ```bash
-k6 run -e BASE_URL=https://dummyjson.com tests/products-load.js
+k6 run -e BASE_URL=https://jsonplaceholder.typicode.com -e RESOURCE=posts tests/products-load.js
 ```
 
 ## Pipeline
 
-> A Fake Store API bloqueia os IPs dos runners do GitHub Actions (100% de falha em ~12 ms, bloqueio Cloudflare), embora responda normalmente fora deles. Por isso o pipeline usa por padrão a [DummyJSON](https://dummyjson.com/docs/products) (`GET /products/{id}`, mesmo contrato). A URL pode ser trocada no disparo manual (`workflow_dispatch` → `base_url`).
+> A Fake Store API bloqueia os IPs dos runners do GitHub Actions (HTTP 403 em 100% das requisições, bloqueio Cloudflare), embora responda normalmente fora deles. A DummyJSON foi testada mas aplica rate limit sob carga sustentada. Por isso o pipeline usa por padrão a [JSONPlaceholder](https://jsonplaceholder.typicode.com) (`GET /posts/{id}`). Base URL e recurso podem ser trocados no disparo manual (`workflow_dispatch` → `base_url`, `resource`).
 
 O workflow `.github/workflows/k6-performance.yml` roda em `push`/`pull_request` na `main` e manualmente (`workflow_dispatch`). Ele instala o k6, executa o teste e publica o `summary.json` como artefato.

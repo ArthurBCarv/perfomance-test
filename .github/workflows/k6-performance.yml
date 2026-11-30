@@ -10,7 +10,11 @@ on:
       base_url:
         description: 'Base URL da API'
         required: false
-        default: 'https://dummyjson.com'
+        default: 'https://jsonplaceholder.typicode.com'
+      resource:
+        description: 'Recurso (path)'
+        required: false
+        default: 'posts'
 
 jobs:
   k6-load-test:
@@ -25,7 +29,8 @@ jobs:
       - name: Run k6 load test
         uses: grafana/run-k6-action@v1
         env:
-          BASE_URL: ${{ github.event.inputs.base_url || 'https://dummyjson.com' }}
+          BASE_URL: ${{ github.event.inputs.base_url || 'https://jsonplaceholder.typicode.com' }}
+          RESOURCE: ${{ github.event.inputs.resource || 'posts' }}
         with:
           path: tests/products-load.js
 

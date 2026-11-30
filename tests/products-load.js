@@ -3,6 +3,7 @@ import { check, sleep } from 'k6';
 import { textSummary } from 'https://jslib.k6.io/k6-summary/0.0.2/index.js';
 
 const BASE_URL = __ENV.BASE_URL || 'https://fakestoreapi.com';
+const RESOURCE = __ENV.RESOURCE || 'products';
 
 export const options = {
   scenarios: {
@@ -25,13 +26,13 @@ export const options = {
 
 export default function () {
   const id = Math.floor(Math.random() * 20) + 1;
-  const res = http.get(`${BASE_URL}/products/${id}`, {
+  const res = http.get(`${BASE_URL}/${RESOURCE}/${id}`, {
     headers: { Accept: 'application/json' },
   });
 
   check(res, {
     'status é 200': (r) => r.status === 200,
-    'produto com id correto': (r) => {
+    'id retornado correto': (r) => {
       try {
         return r.json('id') === id;
       } catch (e) {
